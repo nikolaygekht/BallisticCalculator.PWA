@@ -1,0 +1,10 @@
+# Machine-specific paths to the local checkouts of the reference repositories
+.localpath
+
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+reports/
+.stryker-tmp/
