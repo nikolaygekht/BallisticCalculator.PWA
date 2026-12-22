@@ -186,6 +186,9 @@ LGPL-2.1-or-later) is compatible with it.
 ### D-012 · The app is a sequence of five commands; files come in
 *2026-12-19*
 
+*Partly replaced by D-016: the main screen is Data, Position, Weather, Shot; adding
+ammunition and reticles moved from commands 1–2 to Data.*
+
 **Context.** New information from the user (2026-12-19) on how the app is used in the field. It
 narrows the first version's flow and brings in files that D-004 left out, and changes what D-009
 keeps on the device.
@@ -231,6 +234,9 @@ The tools, the drag table editors, comparing loads and the reticle editor stay o
 ### D-013 · Ammunition and reticles are kept as lists to choose from
 *2026-12-19*
 
+*Partly replaced by D-016: the lists are managed in Data, not in the ammunition and reticle
+commands.*
+
 **Context.** D-012 keeps the result of each command on the device — one ammunition, one reticle.
 The user (2026-12-19): a shooter has several loads and several scopes, and should not upload the
 same file again to switch between them.
@@ -275,3 +281,39 @@ nothing else; it is **not edited**, not even renamed. Replaces D-014's inferred 
 entry (D-014) applies to the ammunition and the positions.
 
 **Consequence.** A reticle is kept as the library read it from its file; its name is the file's.
+
+### D-016 · The main screen: Data, Position, Weather, Shot
+*2026-12-22*
+
+**Context.** D-012 made the app five commands in order, the first two adding an ammunition and a
+reticle as well as choosing one (D-013). D-014 added positions as a third list. The user
+(2026-12-22) set out the main screen.
+
+**Decision.** The main screen has four commands:
+
+1. **Data** — manages the lists kept on the device (D-013, D-014), each holding many entries:
+   - **Ammunition** — added by hand or by uploading a file (`.ammo` or `.ammox`; the library's
+     `readAmmunition` reads both), then edited or deleted. A custom drag table (`GC`) is added in
+     the ammunition's own form by uploading its `.drg` (`readDrg`), as Ballistic Calculator 2 does.
+     An uploaded ammunition file that names a `.drg` not yet uploaded is kept, marked incomplete
+     until its `.drg` is uploaded.
+   - **Reticles** — uploaded (`.reticle`, `readReticle`) or deleted, nothing else (D-015).
+   - **Positions** — added, edited, deleted (by hand or from the browser's Geolocation API, D-012).
+2. **Position** — chooses one position from the list. **Optional**: a shot can be set up without
+   one.
+3. **Weather** — sets the current weather. With a position chosen, the app tries to fetch it from
+   Open-Meteo (D-012); without one, or when the fetch fails, it is entered by hand.
+4. **Shot** — sets up the shot; the shot's **ammunition and reticle are chosen here** from Data's
+   lists, since they no longer have commands of their own (confirmed by the user, 2026-12-22).
+
+**Rejected.** Adding and editing list entries inside the commands that use them (D-012's
+ammunition and reticle commands, D-013): the user puts managing every list in one place, Data, and
+leaves the other commands to choose and set.
+
+**Consequence.**
+- The ammunition and reticle commands of D-012 are gone (choosing moved into Shot); D-012's five-command order is replaced by
+  this screen. The results (the table, the chart, the sight picture) are unchanged (D-004, D-008).
+- Without a chosen position there is no latitude (Coriolis) and no automatic weather; what the shot
+  does then is `PRODUCT.md`'s.
+- Kept on the device (D-009): the three lists, the chosen position, the current weather and the
+  current shot. Results are recalculated, never stored.

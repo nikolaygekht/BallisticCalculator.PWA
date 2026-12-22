@@ -1,14 +1,13 @@
 # Project state
 
-**Updated:** 2026-12-19 · **The project documents are committed and pushed to
-https://github.com/nikolaygekht/BallisticCalculator.PWA (public); the tree is clean. No code, no step
-started.**
+**Updated:** 2026-12-22 · **D-016 (the main screen: Data, Position, Weather, Shot) and the
+matching `PRODUCT.md` are committed, not pushed; the tree is clean. No code, no step started.**
 
 ## 1. What is ready
 
 - **The process** — [`claude/DEV_APPROACH.md`](claude/DEV_APPROACH.md) and
   [`claude/dev/`](claude/dev/) with the step template, adopted from the Yacht Dice Game (D-001).
-- **Decisions D-001 to D-015** — [`claude/DECISIONS.md`](claude/DECISIONS.md):
+- **Decisions D-001 to D-016** — [`claude/DECISIONS.md`](claude/DECISIONS.md):
   - the process; documentation in English; the calculations from the released wasm package
     `@nikolaygekht/ballistic-calculator` 0.1.1, never rebuilt here (D-001–D-003);
   - the first version: the trajectory (table, chart) and the sight picture (BDC marks, the target),
@@ -19,23 +18,33 @@ started.**
     `LICENSE` (D-011);
   - the app as five commands in order: ammunition (by hand or `.ammo`; `GC` via `.drg`), reticle
     (upload only), position (by hand or Geolocation), weather (Open-Meteo), shot (by hand or Ballistic
-    Calculator 2's `.trajectory`) (D-012);
+    Calculator 2's `.trajectory`) (D-012, its order and first two commands replaced by D-016);
   - lists on the device: ammunition (with its `.drg`), reticles, positions; no export; ammunition
     and positions editable, reticles only uploaded or deleted; a position may carry the direction of
-    fire; one current shot (D-013–D-015).
-- **`claude/PRODUCT.md`** — a draft: the five-command flow, what is kept, the open questions.
+    fire; one current shot (D-013–D-015);
+  - the main screen is four commands — **Data** (the three lists: ammunition by hand or `.ammo` /
+    `.ammox`, with its `.drg` in the ammunition's form; reticles uploaded or deleted; positions),
+    **Position** (choose one, optional), **Weather** (Open-Meteo with a position, else by hand),
+    **Shot**, where the ammunition and the reticle are chosen — replacing D-012's five-command
+    order (D-016).
+- **`claude/PRODUCT.md`** — a draft: the main screen, Data's lists, what is kept, the open
+  questions.
 - **`CLAUDE.md`** — the standing rules; references by repository, their local checkouts in the
   git-ignored `.localpath`. `.gitignore`, `LICENSE`.
 
 ## 2. Last session
 
+- 2026-12-22: the user set out the main screen — Data with the three lists, then Position
+  (optional), Weather, Shot. Recorded as D-016 (D-012 and D-013 marked partly replaced);
+  `PRODUCT.md` §1 rewritten, §2 "Data — the lists" added, the open questions moved to §3, the
+  inputs to §4. Documents only, by the user's choice.
 - 2026-12-19 (the first): oriented on the Yacht Dice Game's method, the wasm package's API and
   Ballistic Calculator 2's features; wrote the process documents, D-001–D-015, the draft
   `PRODUCT.md`. Direction only, by the user's wish — the aim was to get the project moving.
 
 ## 3. Next
 
-1. **Discuss with the user** (`PRODUCT.md` §2):
+1. **Discuss with the user** (`PRODUCT.md` §3):
    - which shot inputs are **basic** (a simple shot set up quickly) and which **advanced** — the
      user wants this as a separate conversation;
    - reading `.trajectory` — in the app, or a reader added to the library and released (the library
@@ -45,11 +54,13 @@ started.**
    - what a position feeds besides the weather (latitude for Coriolis, altitude) and how its
      direction of fire feeds the shot; what editing an ammunition and a position covers; units;
      the messages for the library's error codes.
-2. `PRODUCT.md` §3 — the inputs, outputs and units of every command and of the results; read
+2. `PRODUCT.md` §4 — the inputs, outputs and units of every command and of the results; read
    Ballistic Calculator 2's `docs/*-tab.md`, `reading-the-table.md`, `chart-view.md`,
-   `reticle-view.md` first. Then `BUILD-PLAN.md` (a capability per command, in D-012's order),
+   `reticle-view.md` first. Then `BUILD-PLAN.md` (a capability per command of D-016),
    `UI.md` with sketches.
 3. Step `001-skeleton` — the wasm loads and computes one trajectory in
    Chromium and WebKit, served from `/bc/`. Its first sub-step is a spike: under Vitest the package
    probably resolves its `node` export (`dist/node`), not the `esm` build the app ships — settle
    what the port's contract test runs against before anything is built on it.
+4. Then a step for **Data** (the lists on IndexedDB, uploads through the library's readers) — its
+   `DESIGN.md` and `PLAN.md` before any code.
