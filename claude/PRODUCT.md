@@ -5,6 +5,8 @@ device, the messages for the library's errors. Authoritative for the app (`../CL
 ballistics themselves are the library's (D-003). **Draft** — only the direction is written down so
 far; each section is filled in before the step that needs it.
 
+The app is called **Ballistic Calculator** (the user, 2026-12-22).
+
 ## 1. The main screen
 
 Four commands (D-016):

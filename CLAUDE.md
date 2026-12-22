@@ -107,14 +107,36 @@ Canonical list — other documents point here rather than repeat it (D-007).
 
 TypeScript (`strict`), **Vite**, **Svelte 5** (plain Svelte, no SvelteKit), **vite-plugin-pwa**
 (manifest + Workbox service worker), npm, Node LTS (≥ 22). The calculations:
-**`@nikolaygekht/ballistic-calculator`** 0.1.1, installed from its GitHub Release `.tgz` (D-003).
-Tests: **Vitest** (v8 coverage; projects `unit` in Node and `integration` in **jsdom**),
+**`@nikolaygekht/ballistic-calculator`** 0.1.1, installed from its GitHub Release `.tgz` by URL
+(D-003; `.npmrc` has `allow-remote=root`, since npm 12 refuses URL dependencies by default).
+Tests: **Vitest** (v8 coverage; projects `unit` in Node, `integration` in **jsdom** and
+`integration-node` in Node for the calculator port against the real package),
 **@testing-library/svelte**, **fake-indexeddb**, **Playwright** (Chromium and WebKit), **StrykerJS**
 for mutation testing. Checks: **svelte-check**, **ESLint** with **typescript-eslint** and
 **eslint-plugin-svelte**.
 
-Versions and the workspace layout are fixed by step `001-skeleton`; the commands table is added
-here when they exist.
+Installed by `001-skeleton` (the rest join with the step that needs them — vite-plugin-pwa with the
+PWA step, fake-indexeddb with storage, StrykerJS with the first logic): TypeScript 6.0, Vite 8.4,
+Svelte 5.63, Vitest 5.1, jsdom 31, @testing-library/svelte 5.4, Playwright 1.66, ESLint 10,
+typescript-eslint 8.77, eslint-plugin-svelte 3.24, svelte-check 4.8.
+
+**Layout** (D-017): npm workspaces `app` (`@bc/app`) and `e2e` (`@bc/e2e`); `app/src/` holds only
+what ships, tests are in `app/test/unit/` and `app/test/integration/` (`*.node.test.ts` run in
+Node), end-to-end specs in `e2e/tests/`.
+
+| Command | Does |
+|---|---|
+| `npm run dev` | the dev server, at `http://localhost:5173/bc/` |
+| `npm run build` | `app/dist/`, built for `/bc/` |
+| `npm run preview` | serves `app/dist/` under `/bc/` |
+| `npm run typecheck` | `svelte-check` (warnings fail) and `tsc` for `e2e` |
+| `npm run lint` | ESLint, `--max-warnings 0` |
+| `npm run test:unit` / `test:integration` | the Vitest projects |
+| `npm run test:e2e` | builds, then Playwright: Chromium and WebKit × 390×844 and 1440×900, from `/bc/` |
+| `npm run coverage` | the Vitest projects with v8 coverage |
+| `npm run verify` | **the gate**: typecheck, lint, unit, integration, e2e |
+
+A fresh clone also needs `npx playwright install chromium webkit` (in `e2e/`).
 
 ## Housekeeping
 

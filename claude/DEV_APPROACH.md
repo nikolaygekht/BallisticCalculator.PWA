@@ -278,9 +278,9 @@ stops the step from closing.
 
 ### Mechanics
 
-- Layers 1–3 run under Vitest, in two projects: **`unit`** (layer 1, in Node with no DOM) and
-  **`integration`** (layers 2 and 3, in jsdom; the port's contract test against the real library
-  runs in Node). Tests live in `test/unit/` and `test/integration/`, mirroring `src/`, which holds
+- Layers 1–3 run under Vitest, in three projects (D-017): **`unit`** (layer 1, in Node with no
+  DOM), **`integration`** (layers 2 and 3, in jsdom) and **`integration-node`** (files named
+  `*.node.test.ts`: the port's contract test against the real library, in Node). Tests live in `test/unit/` and `test/integration/`, mirroring `src/`, which holds
   only what ships. Layer 4 is Playwright, in the `e2e` workspace.
 - The fast layers run alone during development; layer 4 runs before a step closes.
 

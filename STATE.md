@@ -1,13 +1,18 @@
 # Project state
 
-**Updated:** 2026-12-22 · **D-016 (the main screen: Data, Position, Weather, Shot) and the
-matching `PRODUCT.md` are committed, not pushed; the tree is clean. No code, no step started.**
+**Updated:** 2026-12-22 · **Step `001-skeleton` is done and committed, not pushed; the tree is
+clean. No step is active.**
 
 ## 1. What is ready
 
 - **The process** — [`claude/DEV_APPROACH.md`](claude/DEV_APPROACH.md) and
   [`claude/dev/`](claude/dev/) with the step template, adopted from the Yacht Dice Game (D-001).
-- **Decisions D-001 to D-016** — [`claude/DECISIONS.md`](claude/DECISIONS.md):
+- **Step `001-skeleton`** ([summary](claude/dev/001-skeleton/SUMMARY.md)) — workspaces `app` and
+  `e2e`; the library 0.1.1 from its `.tgz`, reached only through the calculator port; Vitest
+  `unit` / `integration` / `integration-node`, Playwright in Chromium and WebKit at both sizes from
+  `/bc/`; the gate `npm run verify`. The page shows the app's name and, as scaffolding, the
+  library's reference drop computed in the browser. No PWA yet.
+- **Decisions D-001 to D-017** — [`claude/DECISIONS.md`](claude/DECISIONS.md):
   - the process; documentation in English; the calculations from the released wasm package
     `@nikolaygekht/ballistic-calculator` 0.1.1, never rebuilt here (D-001–D-003);
   - the first version: the trajectory (table, chart) and the sight picture (BDC marks, the target),
@@ -26,14 +31,18 @@ matching `PRODUCT.md` are committed, not pushed; the tree is clean. No code, no 
     `.ammox`, with its `.drg` in the ammunition's form; reticles uploaded or deleted; positions),
     **Position** (choose one, optional), **Weather** (Open-Meteo with a position, else by hand),
     **Shot**, where the ammunition and the reticle are chosen — replacing D-012's five-command
-    order (D-016).
-- **`claude/PRODUCT.md`** — a draft: the main screen, Data's lists, what is kept, the open
-  questions.
-- **`CLAUDE.md`** — the standing rules; references by repository, their local checkouts in the
-  git-ignored `.localpath`. `.gitignore`, `LICENSE`.
+    order (D-016);
+  - the workspace layout and the three Vitest projects (D-017).
+- **`claude/PRODUCT.md`** — a draft: the app's name, the main screen, Data's lists, what is kept,
+  the open questions.
+- **`CLAUDE.md`** — the standing rules, the stack with its installed versions and the commands;
+  references by repository, their local checkouts in the git-ignored `.localpath`. `.gitignore`, `LICENSE`.
 
 ## 2. Last session
 
+- 2026-12-22, later: step `001-skeleton` designed, planned and executed — see its `SUMMARY.md`.
+  Found on the way: npm 12 needs `allow-remote=root` for the `.tgz` URL; the e2e server must be
+  given `/bc/` itself or a wrong build base passes unnoticed.
 - 2026-12-22: the user set out the main screen — Data with the three lists, then Position
   (optional), Weather, Shot. Recorded as D-016 (D-012 and D-013 marked partly replaced);
   `PRODUCT.md` §1 rewritten, §2 "Data — the lists" added, the open questions moved to §3, the
@@ -58,9 +67,7 @@ matching `PRODUCT.md` are committed, not pushed; the tree is clean. No code, no 
    Ballistic Calculator 2's `docs/*-tab.md`, `reading-the-table.md`, `chart-view.md`,
    `reticle-view.md` first. Then `BUILD-PLAN.md` (a capability per command of D-016),
    `UI.md` with sketches.
-3. Step `001-skeleton` — the wasm loads and computes one trajectory in
-   Chromium and WebKit, served from `/bc/`. Its first sub-step is a spike: under Vitest the package
-   probably resolves its `node` export (`dist/node`), not the `esm` build the app ships — settle
-   what the port's contract test runs against before anything is built on it.
+3. The **PWA step** — manifest, service worker with the `.wasm` precached, offline, deployment
+   to levsha-workshop.com/bc/ (D-003, D-010).
 4. Then a step for **Data** (the lists on IndexedDB, uploads through the library's readers) — its
    `DESIGN.md` and `PLAN.md` before any code.

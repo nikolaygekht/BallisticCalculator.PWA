@@ -317,3 +317,25 @@ leaves the other commands to choose and set.
   does then is `PRODUCT.md`'s.
 - Kept on the device (D-009): the three lists, the chosen position, the current weather and the
   current shot. Results are recalculated, never stored.
+
+### D-017 · The workspace: `app` and `e2e`, tests beside the sources, three Vitest projects
+*2026-12-22*
+
+**Context.** Step `001-skeleton` fixes the layout (`CLAUDE.md` §Technology stack). The Yacht Dice
+Game's layout has an `engine` workspace for its pure game logic.
+
+**Decision.** npm workspaces **`app`** (`@bc/app`: Vite, Svelte, the library) and **`e2e`**
+(`@bc/e2e`: Playwright, imports nothing from `app`). `app/src/` holds only what ships; tests are in
+`app/test/unit/` and `app/test/integration/`, mirroring `src/`. Three Vitest projects: **`unit`**
+(Node, no DOM), **`integration`** (jsdom, components) and **`integration-node`** (Node, files named
+`*.node.test.ts` — the calculator port against the real package, which Node loads as its
+`dist/node` build). The library is reached only through the calculator port
+(`app/src/calculator/`), enforced by ESLint.
+
+**Rejected — an `engine` workspace.** The ballistics are the library's (D-003); the app's own
+entities are small mapping rules that live beside the controllers using them
+(`DEV_APPROACH.md` §3.1).
+
+**Consequence.** The port's contract test runs the package's Node build while the app ships its
+web build; the end-to-end tests close that gap by asserting a library-computed number in each
+browser engine.

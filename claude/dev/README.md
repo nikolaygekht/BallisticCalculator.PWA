@@ -15,3 +15,4 @@ capability (an audit, a spike) still takes the next number.
 
 | Step | Capability | Status | What it did |
 |---|---|---|---|
+| [001-skeleton](001-skeleton/) | `APP-SHELL` | done | workspaces, the library through a port, unit / integration / e2e, `npm run verify`; the page computes the library's reference shot in Chromium and WebKit from `/bc/` |

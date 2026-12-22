@@ -1,0 +1,37 @@
+{
+  "name": "ballistic-calculator-pwa",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "app",
+    "e2e"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@bc/app",
+    "build": "npm run build --workspace=@bc/app",
+    "preview": "npm run preview --workspace=@bc/app",
+    "typecheck": "svelte-check --workspace app --tsconfig ./tsconfig.json --fail-on-warnings && tsc -p e2e",
+    "lint": "eslint . --max-warnings 0",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project=integration*",
+    "test:e2e": "npm run build && npm run test --workspace=@bc/e2e",
+    "coverage": "vitest run --coverage",
+    "verify": "npm run typecheck && npm run lint && npm run test:unit && npm run test:integration && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/svelte": "^5.4.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
