@@ -1,7 +1,7 @@
 # Project state
 
-**Updated:** 2026-12-27 · **Step `001-skeleton` and the product discussion (D-018–D-028) are
-committed, not pushed; the tree is clean. No step is active.**
+**Updated:** 2026-12-27 · **Step `001-skeleton`, the product discussion (D-018–D-028) and the
+error messages (`PRODUCT.md` §5) are committed, not pushed; the tree is clean. No step is active.**
 
 ## 1. What is ready
 
@@ -60,7 +60,8 @@ committed, not pushed; the tree is clean. No step is active.**
 
 - 2026-12-27: the open questions of `PRODUCT.md` §3 discussed with the user — positions, the
   weather, the azimuth and the compass, the lists, units, `.trajectory`, the shot's basic and
-  advanced inputs. Recorded as D-018–D-028; `PRODUCT.md` §1–§4 updated. Documents only.
+  advanced inputs. Recorded as D-018–D-028; `PRODUCT.md` §1–§4 updated, §5 the messages for the
+  library's error codes. Documents only.
 - 2026-12-22, later: step `001-skeleton` designed, planned and executed — see its `SUMMARY.md`.
   Found on the way: npm 12 needs `allow-remote=root` for the `.tgz` URL; the e2e server must be
   given `/bc/` itself or a wrong build base passes unnoticed.
@@ -74,8 +75,8 @@ committed, not pushed; the tree is clean. No step is active.**
 
 ## 3. Next
 
-1. **The rest of `PRODUCT.md` §3**: Claude drafts the messages for the library's error codes for
-   the user to read, and checks how Ballistic Calculator 2 treats Coriolis at zero.
+1. **The rest of `PRODUCT.md` §3**: Claude checks how Ballistic Calculator 2 treats Coriolis at
+   zero. The library's error messages are drafted (§5) and grow as cases are found.
 2. `PRODUCT.md` §4 — the inputs, outputs and units of every command and of the results; read
    Ballistic Calculator 2's `docs/*-tab.md`, `reading-the-table.md`, `chart-view.md`,
    `reticle-view.md` first. Then `BUILD-PLAN.md` (a capability per command of D-016),

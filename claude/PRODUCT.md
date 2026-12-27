@@ -80,8 +80,6 @@ Each list holds many entries. Nothing is exported (D-014).
   service when the weather step is designed (the user agreed, 2026-12-27).
 - **Coriolis at zero** — whether the zero's calculation gets the latitude and the azimuth too
   (D-024); Claude checks what Ballistic Calculator 2 does when writing §4.
-- **Messages** — the sentence for each library error code the app can trigger: drafted by Claude,
-  read by the user.
 
 ## 4. Inputs, outputs, units
 
@@ -117,3 +115,34 @@ Not before the simple shot works. Read in the app:
 
 To be written (sources: Ballistic Calculator 2's user guide — `docs/*-tab.md`,
 `reading-the-table.md`, `chart-view.md`, `reticle-view.md`).
+
+## 5. Messages for the library's errors
+
+Library errors carry a `code` (`CLAUDE.md`). Each code the app can meet gets a sentence for the
+user, in the string table (D-006); the library's own message follows it as a smaller **Details**
+line, so a report can be traced. An error is an answer, not a crash: the inputs stay as they
+are, and no result is shown for them. A file refused is not kept (§2). The table grows as new
+cases are found. `{file}`, `{ammunition}`, `{mark}` are filled by the app; `{details}` is the
+library's message.
+
+| Code | Where the app meets it | Message |
+|---|---|---|
+| `INVALID_XML` | uploading an ammunition file | “{file}” is not an ammunition file the calculator can read. |
+| `INVALID_XML` | uploading a reticle | “{file}” is not a reticle file the calculator can read. |
+| `INVALID_DRG_FILE` | uploading a `.drg` | “{file}” is not a drag table file (.drg) the calculator can read. |
+| `INVALID_DRAG_TABLE` | calculating with an uploaded `.drg` | The drag table of “{ammunition}” cannot be used: it needs at least two points, with the Mach numbers rising from row to row. |
+| `INVALID_BALLISTIC_COEFFICIENT` | an ammunition, typed or uploaded | The ballistic coefficient cannot be read. Enter a number and its drag table, e.g. 0.325 G7. |
+| `UNKNOWN_DRAG_TABLE` | an ammunition, typed or uploaded | Unknown drag table. Use G1, G2, G5, G6, G7, G8, GI, GS, RA4, or GC with a .drg file. |
+| `UNUSABLE_BALLISTIC_COEFFICIENT` | an ammunition, typed or uploaded | The ballistic coefficient must be a positive number. |
+| `CUSTOM_DRAG_TABLE_REQUIRED` | a `GC` ammunition without its table | “{ammunition}” uses a custom drag table (GC). Upload its .drg file in the ammunition's form. |
+| `INVALID_MEASUREMENT`, `UNKNOWN_UNIT` | a saved or imported value (fields are checked as they are typed) | A value cannot be read. |
+| `INVALID_ARGUMENT` | inputs the calculation cannot use (a zero step, a form factor without the bullet's diameter) | The calculation cannot use these inputs. |
+| `ZERO_RANGE_CANNOT_BE_REACHED` | calculating the zero | The zero cannot be found: the bullet does not reach the zero distance with this sight. Check the zero distance, the sight height and the ammunition. |
+| `TRAJECTORY_CANNOT_BE_CALCULATED` | calculating the trajectory | The trajectory cannot be calculated for these inputs. Check the muzzle velocity, the ballistic coefficient and the maximum distance. |
+| `UNKNOWN_TURRET_MARK` | the reticle's turret mark | The reticle's turret has no mark “{mark}”. |
+| `INVALID_TURRET_SCALE` | the reticle's turret mark | The reticle's turret scale cannot be used. |
+| `INVALID_INPUT`, `INVALID_DATA`, `INTERNAL` | never, unless the app has a bug | Something went wrong inside the calculator. This is a bug in the app — please report it with the details below. |
+
+Not met by the app: `NO_SOLUTION` (the point-blank range is not used). The app's own messages —
+Open-Meteo unreachable, no location or compass, a `.trajectory` refused, a reticle not in the
+list (D-022) — are written with the steps that bring them.
