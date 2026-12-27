@@ -1,8 +1,8 @@
 # Project state
 
-**Updated:** 2026-12-27 · **Step `001-skeleton`, the product discussion (D-018–D-028, the zero
-without Coriolis in the current conditions) and the error messages (`PRODUCT.md` §5) are
-committed, not pushed; the tree is clean. No step is active.**
+**Updated:** 2026-12-27 · **Step `001-skeleton`, the product discussion (D-018–D-028), the error
+messages (`PRODUCT.md` §5) and the interface sketches v1 (D-029, `claude/UI.md`) are committed,
+not pushed; the tree is clean. No step is active.**
 
 ## 1. What is ready
 
@@ -13,7 +13,7 @@ committed, not pushed; the tree is clean. No step is active.**
   `unit` / `integration` / `integration-node`, Playwright in Chromium and WebKit at both sizes from
   `/bc/`; the gate `npm run verify`. The page shows the app's name and, as scaffolding, the
   library's reference drop computed in the browser. No PWA yet.
-- **Decisions D-001 to D-028** — [`claude/DECISIONS.md`](claude/DECISIONS.md):
+- **Decisions D-001 to D-029** — [`claude/DECISIONS.md`](claude/DECISIONS.md):
   - the process; documentation in English; the calculations from the released wasm package
     `@nikolaygekht/ballistic-calculator` 0.1.1, never rebuilt here (D-001–D-003);
   - the first version: the trajectory (table, chart) and the sight picture (BDC marks; the target
@@ -51,7 +51,11 @@ committed, not pushed; the tree is clean. No step is active.**
   - the shot's inputs split into basic and advanced, advanced values not at default always shown;
     the wind in the shot; a chosen reticle overwrites the fields it knows and says so; BDC from a
     fine trajectory (D-027); the sight picture: the far BDC only, from 100 yd (100 m) on, no
-    target for now (D-028).
+    target for now (D-028);
+  - the result first, one view at a time (phone: Table, Reticle; full screen: Table, Trajectory,
+    Reticle); the table fits the width, adjustments angular, a header tap to linear (D-029).
+- **`claude/UI.md`** — sketches v1: the phone's result, setup and shot, the full screen; the
+  visual language; the canvas link, sources in `claude/sketches/`.
 - **`claude/PRODUCT.md`** — a draft: the app's name, the main screen, Data's lists, what is kept,
   the open questions.
 - **`CLAUDE.md`** — the standing rules, the stack with its installed versions and the commands;
@@ -62,7 +66,8 @@ committed, not pushed; the tree is clean. No step is active.**
 - 2026-12-27: the open questions of `PRODUCT.md` §3 discussed with the user — positions, the
   weather, the azimuth and the compass, the lists, units, `.trajectory`, the shot's basic and
   advanced inputs. Recorded as D-018–D-028; `PRODUCT.md` §1–§4 updated, §5 the messages for the
-  library's error codes. Documents only.
+  library's error codes. Then the interface: D-029, sketches v1 on a canvas, `claude/UI.md`.
+  Documents only.
 - 2026-12-22, later: step `001-skeleton` designed, planned and executed — see its `SUMMARY.md`.
   Found on the way: npm 12 needs `allow-remote=root` for the `.tgz` URL; the e2e server must be
   given `/bc/` itself or a wrong build base passes unnoticed.
@@ -76,12 +81,12 @@ committed, not pushed; the tree is clean. No step is active.**
 
 ## 3. Next
 
-1. **The interface** — the user's next interest: the input and the results on the phone and the
-   full screen; `UI.md` with sketches. The library's error messages (§5) grow as cases are found.
+1. **The interface, the rest** (`UI.md` §4): Position, Weather, Data, Settings, the messages, the
+   full screen's editors — sketched on the same canvas. The library's error messages (§5) grow
+   as cases are found.
 2. `PRODUCT.md` §4 — the inputs, outputs and units of every command and of the results; read
    Ballistic Calculator 2's `docs/*-tab.md`, `reading-the-table.md`, `chart-view.md`,
-   `reticle-view.md` first. Then `BUILD-PLAN.md` (a capability per command of D-016),
-   `UI.md` with sketches.
+   `reticle-view.md` first. Then `BUILD-PLAN.md` (a capability per command of D-016).
 3. The **PWA step** — manifest, service worker with the `.wasm` precached, offline, deployment
    to levsha-workshop.com/bc/ (D-003, D-010).
 4. Then a step for **Data** (the lists on IndexedDB, uploads through the library's readers) — its

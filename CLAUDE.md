@@ -27,7 +27,7 @@ Each document owns its subject; the others link rather than restate it. Put a fa
 | `claude/dev/NNN-step-name/` | The per-step record: `DESIGN.md`, `PLAN.md`, `STATE.md`, `SUMMARY.md` | Anything durable — that gets promoted |
 | `STATE.md` | **Where we are**: what is ready, what changed last session, what is next. Nothing else | Decisions, rules, scope |
 
-`PRODUCT.md` is a draft; `BUILD-PLAN.md` and `UI.md` are still to be written (see `STATE.md`).
+`PRODUCT.md` is a draft; `UI.md` is sketches v1; `BUILD-PLAN.md` is still to be written (see `STATE.md`).
 
 ## References (read-only from here)
 

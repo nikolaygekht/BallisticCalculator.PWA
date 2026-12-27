@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone — shot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+a{color:#16181D;text-decoration:none}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F6F3; color: #16181D; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; background: #16181D; color: #FFFFFF">
+    <a href="Main.dc.html" style="height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 8px; background: #2A2D35; color: #FFFFFF; font-size: 15px; font-weight: 600">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      Setup
+    </a>
+    <div style="font-size: 17px; font-weight: 700">Shot</div>
+    <a href="Main.dc.html" style="height: 44px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; background: #B0400B; color: #FFFFFF; font-size: 15px; font-weight: 600">Result</a>
+  </div>
+
+  <div style="flex-grow: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="background: #FFFFFF; border: 1px solid #D6D6D0; border-radius: 12px">
+      <a href="#" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 16px; border-bottom: 1px solid #ECECE7">
+        <span style="font-size: 14px; color: #3F444E">Ammunition</span><span style="font-size: 16px; font-weight: 600">.308 175 gr SMK ›</span>
+      </a>
+      <a href="#" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 16px">
+        <span style="font-size: 14px; color: #3F444E">Reticle</span><span style="font-size: 16px; font-weight: 600">Mil-Dot ›</span>
+      </a>
+    </div>
+
+    <sc-for list="{{ basic }}" as="g" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 12px; font-weight: 600; color: #3F444E; letter-spacing: 0.06em; padding-left: 4px">{{ g.title }}</div>
+        <div style="background: #FFFFFF; border: 1px solid #D6D6D0; border-radius: 12px">
+          <sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="2">
+            <div style="display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 8px 0 16px; border-bottom: {{ f.line }}">
+              <label style="flex-grow: 1; font-size: 15px">{{ f.label }}</label>
+              <input defaultValue="{{ f.value }}" aria-label="{{ f.label }}" style="width: 72px; height: 36px; box-sizing: border-box; text-align: right; font-size: 16px; font-weight: 600; border: 1px solid #C9C9C2; border-radius: 8px; padding: 0 8px; background: #FAFAF7; font-variant-numeric: tabular-nums">
+              <button aria-label="Unit of {{ f.label }}" style="min-width: 64px; height: 36px; border-radius: 8px; background: #E9E9E4; font-size: 14px; font-weight: 600">{{ f.unit }} ▾</button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+
+    <div style="margin-top: -6px; padding: 10px 12px; border-radius: 10px; background: #E7EEF7; color: #1F3B5C; font-size: 13px; line-height: 18px; display: flex; align-items: center; gap: 10px">
+      <span style="flex-grow: 1">Open-Meteo wind: 7 mph from 240° — model wind, a hint only</span>
+      <button style="height: 32px; padding: 0 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #A9BCD3; font-size: 13px; font-weight: 600">Use</button>
+    </div>
+    <div style="margin-top: -6px; font-size: 13px; color: #3F444E; padding-left: 4px">Azimuth from Range 3 · <button style="font-weight: 600; text-decoration: underline">Compass</button> (true north, declination 13° W)</div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D6D6D0; border-radius: 12px">
+      <button onClick="{{ toggleAdv }}" aria-expanded="{{ advOpen }}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; text-align: left">
+        <span style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 16px; font-weight: 700">Advanced</span>
+          <span style="font-size: 13px; font-weight: 600; color: #7A2C06">cant 2° · V-clicks +4</span>
+        </span>
+        <span style="font-size: 20px">{{ advMark }}</span>
+      </button>
+      <sc-if value="{{ advOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="border-top: 1px solid #ECECE7">
+          <sc-for list="{{ adv }}" as="f" hint-placeholder-count="8">
+            <div style="display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 8px 0 16px; border-bottom: 1px solid #ECECE7; background: {{ f.bg }}">
+              <label style="flex-grow: 1; font-size: 15px">{{ f.label }}</label>
+              <input defaultValue="{{ f.value }}" aria-label="{{ f.label }}" style="width: 72px; height: 36px; box-sizing: border-box; text-align: right; font-size: 16px; font-weight: 600; border: 1px solid #C9C9C2; border-radius: 8px; padding: 0 8px; background: #FAFAF7">
+              <button aria-label="Unit of {{ f.label }}" style="min-width: 64px; height: 36px; border-radius: 8px; background: #E9E9E4; font-size: 14px; font-weight: 600">{{ f.unit }}</button>
+            </div>
+          </sc-for>
+          <button style="width: 100%; min-height: 48px; font-size: 15px; font-weight: 600; color: #1F3B5C">+ Wind zone from a distance</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <button style="min-height: 48px; border-radius: 10px; border: 1px solid #C9C9C2; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #8A1F11">Clear shot</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { adv: false }; }
+  renderVals() {
+    const line = (arr) => arr.map((f, i) => ({ ...f, line: i < arr.length - 1 ? '1px solid #ECECE7' : '0' }));
+    const basic = [
+      { title: 'SIGHT AND ZERO', fields: line([
+        { label: 'Sight height', value: '1.5', unit: 'in' },
+        { label: 'Zero distance', value: '100', unit: 'yd' } ]) },
+      { title: 'SHOT', fields: line([
+        { label: 'Maximum distance', value: '1000', unit: 'yd' },
+        { label: 'Step', value: '100', unit: 'yd' },
+        { label: 'Shot angle', value: '0', unit: '°' },
+        { label: 'Azimuth', value: '270', unit: '°' } ]) },
+      { title: 'WIND', fields: line([
+        { label: 'Velocity', value: '10', unit: 'mph' },
+        { label: 'From', value: '90', unit: '°' } ]) }
+    ];
+    const set = '#FCEBDD', plain = '#FFFFFF';
+    const adv = [
+      { label: 'Vertical click', value: '0.1', unit: 'mrad', bg: plain },
+      { label: 'Horizontal click', value: '0.1', unit: 'mrad', bg: plain },
+      { label: 'Rifling step', value: '10', unit: 'in', bg: plain },
+      { label: 'Rifling direction', value: 'Right', unit: '—', bg: plain },
+      { label: 'Angle at zeroing', value: '0', unit: '°', bg: plain },
+      { label: 'Zero offset, vertical', value: '0', unit: 'in', bg: plain },
+      { label: 'Zero offset, horizontal', value: '0', unit: 'in', bg: plain },
+      { label: 'Clicks on turret, V', value: '+4', unit: 'clicks', bg: set },
+      { label: 'Clicks on turret, H', value: '0', unit: 'clicks', bg: plain },
+      { label: 'Cant', value: '2', unit: '°', bg: set }
+    ];
+    return {
+      basic, adv,
+      advOpen: this.state.adv,
+      advMark: this.state.adv ? '−' : '+',
+      toggleAdv: () => this.setState({ adv: !this.state.adv })
+    };
+  }
+}
+</script>
+</body>
+</html>

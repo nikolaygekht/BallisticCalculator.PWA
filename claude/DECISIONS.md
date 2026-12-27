@@ -562,3 +562,33 @@ nothing else.
 
 **Consequence.** The shot has no target inputs (distance, size, offset); when the target comes
 back, they are added then.
+
+### D-029 · The result first, one view at a time; the table fits the width; no chart on the phone
+*2026-12-27*
+
+**Context.** The main screen (D-016) has four commands, but the app's value is the result. How the
+phone shows the inputs and the results was open (D-005).
+
+**Decision.** The user (2026-12-27):
+- **The phone opens on the result**, filling the screen. The cards of the current state
+  (Position, Weather, Shot) are a screen of their own, reached by a **button**; there is no
+  pull-down to them — the vertical scroll on the result belongs to the table.
+- **The phone's result has two views — Table and Reticle** — switched by a horizontal swipe and
+  by ◀ ▶ arrows too. **No chart on the phone**: at that size it is too small to be of use.
+- **The full screen shows one result at a time** too — Table, Trajectory (the chart), Reticle —
+  switched by tabs and arrows, the cards beside it; not all three side by side, which is cramped.
+  **The chart chooses what it plots**: drop, windage, velocity, Mach, energy (as Ballistic
+  Calculator 2), the drop and the windage in angular or linear units, the linear drop over the
+  line of sight or over the muzzle level with the line of sight drawn.
+- **The table always fits the width** — no horizontal scroll, which would fight the swipe. On the
+  phone it has three columns: the distance, the drop, the windage; wider screens add columns.
+- **The drop and the windage are shown as adjustments in the angular units of Settings** (D-021);
+  **a tap on the column's header switches it** to the linear drop or windage (cm, in).
+- **No quick fields** (wind, shot angle) on the result screen for now: the user shoots from a
+  bench, not in the field, and leaves it open until someone who does can say.
+
+**Rejected.** The cards above the result, pulled down to (Claude's first proposal): it fights the
+table's own scroll. Sets of table columns switched by a button: on the phone the three columns are
+enough. The full screen's table, chart and reticle side by side (the first sketch): cramped.
+
+**Consequence.** `UI.md` and the sketches (`claude/sketches/`) show both layouts.
