@@ -67,8 +67,8 @@ Each list holds many entries. Nothing is exported (D-014).
   **An uploaded ammunition** whose name is already in the list is kept beside the other; **an
   uploaded reticle** whose name is already there asks: replace, or cancel. **An entry the current
   shot uses cannot be deleted** (D-020) — nor the chosen position. **Clear** in Shot resets the
-  current shot (no ammunition, no reticle, the other inputs at their defaults) and lets go of the
-  chosen position, which frees every entry in use.
+  current shot (no ammunition, no reticle, the other inputs at their defaults) and so frees its
+  entries; the position is let go by choosing none in Position.
 - **A file the library refuses is reported and not kept** — never half-stored (D-012).
 
 ## 3. Open — to be agreed with the user

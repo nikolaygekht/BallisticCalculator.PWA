@@ -401,8 +401,8 @@ the list does, and deleting an entry the current shot uses.
   one, or cancel. A reticle cannot be renamed (D-015), so two of one name could not be told apart.
 - **An entry the current shot uses cannot be deleted** — nor the chosen position.
 - So the shot has a **Clear** operation: it resets the current shot — the ammunition and the
-  reticle no longer chosen, the other inputs back to their defaults — and lets go of the chosen
-  position (it is optional, D-016), which frees every entry in use.
+  reticle no longer chosen, the other inputs back to their defaults — which frees its entries.
+  The position is let go in Position (choosing none; it is optional, D-016).
 
 **Rejected.** Deleting an entry in use with a confirmation, leaving the shot without it.
 
