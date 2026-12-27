@@ -1,7 +1,8 @@
 # Project state
 
-**Updated:** 2026-12-27 · **Step `001-skeleton`, the product discussion (D-018–D-028) and the
-error messages (`PRODUCT.md` §5) are committed, not pushed; the tree is clean. No step is active.**
+**Updated:** 2026-12-27 · **Step `001-skeleton`, the product discussion (D-018–D-028, the zero
+without Coriolis in the current conditions) and the error messages (`PRODUCT.md` §5) are
+committed, not pushed; the tree is clean. No step is active.**
 
 ## 1. What is ready
 
@@ -75,8 +76,8 @@ error messages (`PRODUCT.md` §5) are committed, not pushed; the tree is clean. 
 
 ## 3. Next
 
-1. **The rest of `PRODUCT.md` §3**: Claude checks how Ballistic Calculator 2 treats Coriolis at
-   zero. The library's error messages are drafted (§5) and grow as cases are found.
+1. **The interface** — the user's next interest: the input and the results on the phone and the
+   full screen; `UI.md` with sketches. The library's error messages (§5) grow as cases are found.
 2. `PRODUCT.md` §4 — the inputs, outputs and units of every command and of the results; read
    Ballistic Calculator 2's `docs/*-tab.md`, `reading-the-table.md`, `chart-view.md`,
    `reticle-view.md` first. Then `BUILD-PLAN.md` (a capability per command of D-016),

@@ -78,8 +78,6 @@ Each list holds many entries. Nothing is exported (D-014).
 - **Open-Meteo** — the atmosphere's values: temperature, humidity (÷100), the pressure — station
   (`surface_pressure` with the returned elevation) or sea level — to be checked against the
   service when the weather step is designed (the user agreed, 2026-12-27).
-- **Coriolis at zero** — whether the zero's calculation gets the latitude and the azimuth too
-  (D-024); Claude checks what Ballistic Calculator 2 does when writing §4.
 
 ## 4. Inputs, outputs, units
 
@@ -96,6 +94,13 @@ Each list holds many entries. Nothing is exported (D-014).
 - Advanced values not at their default are shown in one line even with the advanced part closed.
 - Choosing a reticle fills the sight height, the clicks, the zero distance and the rifling where
   it carries them, overwriting the fields, and says which changed.
+- **The zero is calculated without Coriolis** — only the angle at zeroing goes into its shot; the
+  latitude and the azimuth go into the shot's calculation only (D-024). A zero is shot at 300 m or
+  less, where Coriolis is nothing (the user, 2026-12-27); Ballistic Calculator 2 does the same.
+- **The zero is calculated in the current conditions**, for now: the current weather (or the
+  library's standard atmosphere when there is none), no wind, the shot's ammunition — as Ballistic
+  Calculator 2 does when the zero has no conditions of its own (the user, 2026-12-27). A change of
+  weather since the rifle was zeroed is therefore not shown.
 - Not here yet: a zero in other conditions (D-022); the target (D-028).
 
 ### Importing `.trajectory` (D-022)
