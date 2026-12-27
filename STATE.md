@@ -1,7 +1,7 @@
 # Project state
 
-**Updated:** 2026-12-22 · **Step `001-skeleton` is done and committed, not pushed; the tree is
-clean. No step is active.**
+**Updated:** 2026-12-27 · **Step `001-skeleton` and the product discussion (D-018–D-028) are
+committed, not pushed; the tree is clean. No step is active.**
 
 ## 1. What is ready
 
@@ -12,11 +12,11 @@ clean. No step is active.**
   `unit` / `integration` / `integration-node`, Playwright in Chromium and WebKit at both sizes from
   `/bc/`; the gate `npm run verify`. The page shows the app's name and, as scaffolding, the
   library's reference drop computed in the browser. No PWA yet.
-- **Decisions D-001 to D-017** — [`claude/DECISIONS.md`](claude/DECISIONS.md):
+- **Decisions D-001 to D-028** — [`claude/DECISIONS.md`](claude/DECISIONS.md):
   - the process; documentation in English; the calculations from the released wasm package
     `@nikolaygekht/ballistic-calculator` 0.1.1, never rebuilt here (D-001–D-003);
-  - the first version: the trajectory (table, chart) and the sight picture (BDC marks, the target),
-    no moving-target lead (D-004, D-008); phone and full-screen layouts (D-005); English UI from a
+  - the first version: the trajectory (table, chart) and the sight picture (BDC marks; the target
+    dropped for now by D-028), no moving-target lead (D-004, D-008); phone and full-screen layouts (D-005); English UI from a
     string table (D-006); the Yacht Dice Game's stack (D-007);
   - inputs kept on the device, results always recalculated (D-009);
   - published at https://levsha-workshop.com/bc/ — HTTPS checked (D-010); GPL-3.0-or-later,
@@ -32,7 +32,25 @@ clean. No step is active.**
     **Position** (choose one, optional), **Weather** (Open-Meteo with a position, else by hand),
     **Shot**, where the ammunition and the reticle are chosen — replacing D-012's five-command
     order (D-016);
-  - the workspace layout and the three Vitest projects (D-017).
+  - the workspace layout and the three Vitest projects (D-017);
+  - a position: coordinates required, altitude and direction of fire optional, taken from the
+    phone (Geolocation, Open-Meteo's elevation, the compass) on a button press; the shot has its
+    own azimuth, filled from the position (D-018, D-025); the declination computed from the
+    coordinates or typed in the position, a magnetic azimuth with a warning without them
+    (D-026); Coriolis on by itself with a position and an azimuth (D-024);
+  - Open-Meteo's wind only a hint; no weather offline; the weather, fetched or entered, kept 12
+    hours (D-019, D-023);
+  - the lists: every field edited; an uploaded ammunition of an existing name kept beside it, a
+    reticle asks replace or cancel; an entry the shot uses, or the chosen position, cannot be
+    deleted — Clear in Shot frees them (D-020);
+  - Settings with the default system and angular units, a unit switch on every field (D-021);
+  - `.trajectory` read in the app: the shot's setup, its ammunition replacing the list's of the
+    same name, the reticle only from the list, not the weather or the wind; after the simple shot
+    (D-022);
+  - the shot's inputs split into basic and advanced, advanced values not at default always shown;
+    the wind in the shot; a chosen reticle overwrites the fields it knows and says so; BDC from a
+    fine trajectory (D-027); the sight picture: the far BDC only, from 100 yd (100 m) on, no
+    target for now (D-028).
 - **`claude/PRODUCT.md`** — a draft: the app's name, the main screen, Data's lists, what is kept,
   the open questions.
 - **`CLAUDE.md`** — the standing rules, the stack with its installed versions and the commands;
@@ -40,6 +58,9 @@ clean. No step is active.**
 
 ## 2. Last session
 
+- 2026-12-27: the open questions of `PRODUCT.md` §3 discussed with the user — positions, the
+  weather, the azimuth and the compass, the lists, units, `.trajectory`, the shot's basic and
+  advanced inputs. Recorded as D-018–D-028; `PRODUCT.md` §1–§4 updated. Documents only.
 - 2026-12-22, later: step `001-skeleton` designed, planned and executed — see its `SUMMARY.md`.
   Found on the way: npm 12 needs `allow-remote=root` for the `.tgz` URL; the e2e server must be
   given `/bc/` itself or a wrong build base passes unnoticed.
@@ -53,16 +74,8 @@ clean. No step is active.**
 
 ## 3. Next
 
-1. **Discuss with the user** (`PRODUCT.md` §3):
-   - which shot inputs are **basic** (a simple shot set up quickly) and which **advanced** — the
-     user wants this as a separate conversation;
-   - reading `.trajectory` — in the app, or a reader added to the library and released (the library
-     does not read it; it is Ballistic Calculator 2's own BXml, `TrajectoryFormState`);
-   - Open-Meteo: which values (temperature, pressure — station or sea level —, humidity, wind?), and
-     offline behaviour;
-   - what a position feeds besides the weather (latitude for Coriolis, altitude) and how its
-     direction of fire feeds the shot; what editing an ammunition and a position covers; units;
-     the messages for the library's error codes.
+1. **The rest of `PRODUCT.md` §3**: Claude drafts the messages for the library's error codes for
+   the user to read, and checks how Ballistic Calculator 2 treats Coriolis at zero.
 2. `PRODUCT.md` §4 — the inputs, outputs and units of every command and of the results; read
    Ballistic Calculator 2's `docs/*-tab.md`, `reading-the-table.md`, `chart-view.md`,
    `reticle-view.md` first. Then `BUILD-PLAN.md` (a capability per command of D-016),

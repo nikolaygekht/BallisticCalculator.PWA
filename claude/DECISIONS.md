@@ -83,6 +83,8 @@ precache must include the `.wasm` file — checked when the PWA step lands.
 ### D-004 · The first version: the trajectory and the sight picture
 *2026-12-19*
 
+*Narrowed by D-008 (no lead), D-012 (the user's uploaded reticles), D-028 (no target for now).*
+
 **Context.** Ballistic Calculator 2 (the Avalonia desktop app,
 `nikolaygekht/ballistic.calculator.app.avalonia`) is the reference for what the calculator does. Its own guide describes a mobile version as a separate,
 simpler, touch-first interface built on the shared logic, not the desktop panels adapted. The PWA
@@ -137,6 +139,8 @@ target.
 
 ### D-008 · No moving-target lead in the first version
 *2026-12-19*
+
+*Narrowed by D-028: the sight picture shows the BDC marks only, no target, for now.*
 
 **Context.** D-004 put the moving target's lead into the sight picture. The library computes the
 lead (`movingTargetLead`) but its `drawReticleSvg` draws no lead box, so showing it would need the
@@ -339,3 +343,222 @@ entities are small mapping rules that live beside the controllers using them
 **Consequence.** The port's contract test runs the package's Node build while the app ships its
 web build; the end-to-end tests close that gap by asserting a library-computed number in each
 browser engine.
+
+### D-018 · A position: coordinates required, altitude and direction optional, filled on request
+*2026-12-27*
+
+**Context.** `PRODUCT.md` §3 left open what a position holds and what it feeds; D-014 let a position
+carry the direction of fire.
+
+**Decision.** The user (2026-12-27):
+- A position holds a **name**, its **coordinates** (latitude, longitude) — **required** — and,
+  optionally, its **altitude** and the **direction of fire** (the barrel's azimuth): a position is
+  usually shot in the same direction, and it is known.
+- Whatever can be taken from the phone is taken from it — the coordinates and the altitude from
+  the Geolocation API; when the phone gives no altitude, it is taken from Open-Meteo (the
+  elevation it returns for the coordinates). **Only on a button press**, never by itself.
+- **The shot has its own azimuth**: choosing a position fills it from the position's direction of
+  fire, and the user may change it (a range may have more than one direction).
+
+**Rejected.** The azimuth kept only in the position: a shot in another direction from the same
+place would need another position.
+
+**Consequence.** A chosen position gives the latitude for Coriolis and the coordinates for the
+weather; its altitude feeds the atmosphere. Coriolis is switched on by D-024; the azimuth from the
+phone's compass is D-025, D-026.
+
+### D-019 · Open-Meteo's wind is a hint; no weather offline
+*2026-12-27*
+
+*Partly replaced by D-023: the current weather is kept for 12 hours after it was fetched.*
+
+**Context.** D-012 left open which Open-Meteo values the app takes, and what happens offline.
+
+**Decision.** The user (2026-12-27):
+- The wind from Open-Meteo is shown **as a hint**, not put into the shot: a model's 10 m wind,
+  averaged over its grid, is not the wind at the target.
+- **Offline the weather is not fetched**, and no earlier fetch is offered in its place — old
+  weather is useless. The weather is then entered by hand.
+
+**Rejected.** Keeping the last fetched weather as an offline fallback (stale data looks plausible —
+"a wrong number is worse than no number").
+
+**Consequence.** The atmosphere's values (temperature, humidity, pressure with its altitude) are
+`PRODUCT.md`'s; the hint's compass wind is turned into a wind relative to the shot through the
+shot's azimuth (D-018).
+
+### D-020 · The lists: every field edited; duplicates; an entry in use is not deleted
+*2026-12-27*
+
+**Context.** `PRODUCT.md` §3 left open what editing covers, what an upload with a name already in
+the list does, and deleting an entry the current shot uses.
+
+**Decision.** The user (2026-12-27):
+- **Editing** an ammunition or a position covers **every field** (an ammunition's `.drg` included).
+- **An uploaded ammunition whose name is already in the list** is kept beside it — both stay; it
+  can be renamed.
+- **An uploaded reticle whose name is already in the list**: the user is asked — replace the old
+  one, or cancel. A reticle cannot be renamed (D-015), so two of one name could not be told apart.
+- **An entry the current shot uses cannot be deleted** — nor the chosen position.
+- So the shot has a **Clear** operation: it resets the current shot — the ammunition and the
+  reticle no longer chosen, the other inputs back to their defaults — which frees its entries.
+  The position is let go in Position (choosing none; it is optional, D-016).
+
+**Rejected.** Deleting an entry in use with a confirmation, leaving the shot without it.
+
+**Consequence.** The shot refers to its entries; an edit to an entry it uses changes the shot's
+results at the next calculation.
+
+### D-021 · Settings with default units; a unit switch on each field
+*2026-12-27*
+
+**Context.** `PRODUCT.md` §3 left open the units offered and where they are picked.
+
+**Decision.** The user (2026-12-27):
+- **Settings** hold the **default measurement system** (Imperial / Metric) and the **default
+  angular units**.
+- **Each measurement field has its own unit switch**: one ammunition's weight is in grams
+  (European), another's in grains (American); a single system cannot serve both.
+
+**Rejected.** One global system with no per-field switch (recommended first, for the phone's
+narrow screen): it cannot hold data that comes in mixed units.
+
+**Consequence.** Every value is kept with the unit it was entered in (the library's measurement
+strings), and the defaults only pick a new field's unit and the results' units. Where Settings sit
+on the main screen is `UI.md`'s.
+
+### D-022 · `.trajectory` is read in the app: its shot's setup, not the weather
+*2026-12-27*
+
+**Context.** D-012 left open whether Ballistic Calculator 2's `.trajectory` (`TrajectoryFormState`,
+BXml) is read in the app or by a reader added to the library. The file carries the whole shot: the
+ammunition entry, the sight, the rifling, the zeroing (possibly with another ammunition, its own
+atmosphere and wind), the atmosphere, the winds, the shot's parameters, and the whole reticle.
+
+**Decision.** The user (2026-12-27):
+- The app reads the **shot's setup**: the ammunition, the sight, the rifling, the zeroing and the
+  shot's parameters. Not the results.
+- **The file's atmosphere and winds are not taken** — the weather and the wind are the ones set in
+  the calculator; nor its Coriolis latitude and azimuth — they come from the position and the shot
+  (D-018).
+- **The file's ammunition wins**: an ammunition of the same name in the list is replaced by the
+  file's; otherwise the file's is added. (Uploading an `.ammo` / `.ammox` still keeps both, D-020.)
+- **The reticle is taken only if it is already in the list** (uploaded earlier); the drawing in the
+  file is not read. A reticle not in the list gives a **warning**: the user chooses or uploads one.
+- **A zero in other conditions** (another ammunition, atmosphere, wind at zero, an impact offset)
+  waits, as the import does, until the simple shot works.
+- **Read in the app**, as a local reader beside the library — parsing a file is not ballistics.
+- Not before the shot works by hand.
+
+**Rejected.** A reader added to the library and released: proposed to avoid parsing the
+ammunition and the reticle twice; with the reticle not read and the measurements passed on as the
+library's strings, there is nothing to duplicate.
+
+**Consequence.** Every value read is a measurement string checked against the library's units; an
+unreadable one refuses the file, never half-imports it. The file's `zero-drop-adjustment` is not
+used — the zero is always recalculated. An imported `GC` ammunition whose `.drg` is not in its
+entry is incomplete, as an upload is (D-016).
+
+### D-023 · The weather is kept for 12 hours
+*2026-12-27*
+
+**Context.** D-016 keeps the current weather on the device; D-019 calls old weather useless and
+offers no earlier fetch offline. Which one holds when the app is opened again?
+
+**Decision.** The user (2026-12-27): the current weather — **fetched or entered by hand** — stays
+until **12 hours after it was set**; older, it is **cleared** when the app opens, and must be
+fetched again or entered again.
+
+**Consequence.** The weather is kept with the time it was set. Replaces D-019's "no earlier fetch
+is offered" within those 12 hours.
+
+### D-024 · Coriolis is on by itself when a position is chosen and the shot has an azimuth
+*2026-12-27*
+
+**Decision.** The user (2026-12-27): with a position chosen (it always has the latitude, D-018) and
+an azimuth set in the shot, Coriolis is calculated — no switch of its own. Without either, it is
+not.
+
+**Consequence.** The library is given `latitude` and `barrelAzimuth` only then. Whether the zero's
+calculation gets them too (it was made elsewhere, in other conditions) is `PRODUCT.md` §4.
+
+### D-025 · The azimuth can be taken from the phone's compass
+*2026-12-27*
+
+*Extended by D-026: the declination is also computed from the coordinates; a typed one stays and
+wins.*
+
+**Decision.** The user (2026-12-27): a **compass button** fills the azimuth from the phone's
+compass — the position's direction of fire and the shot's azimuth (D-018), on a press, as the
+other values taken from the phone.
+
+**Consequence.** The browser's compass reads magnetic north (iOS `webkitCompassHeading`, Android's
+absolute device orientation, after a permission on iOS) and is a few degrees accurate; Coriolis
+and turning a compass wind into a relative one want true north. So **a position may carry the
+magnetic declination** (optional; it is printed on every map), entered by the user, and the
+compass's reading is corrected by it (the user, 2026-12-27, "at worst"). D-026 adds the computed
+declination; the typed one stays and is used when given.
+
+### D-026 · The magnetic declination is computed from the coordinates
+*2026-12-27*
+
+**Context.** D-025: the compass reads magnetic north; a declination entered per position was the
+fallback.
+
+**Decision.** The user (2026-12-27): the declination is **computed from the coordinates** with a
+geomagnetic model, offline, in the app. **While no declination is known** (no coordinates), the
+compass's **magnetic azimuth is taken, with a warning**. A position **may still carry a
+declination typed by the user** (optional, "just in case"); when it does, it is used instead of
+the computed one.
+
+**Rejected.** Typing the declination from a map as the only way (D-025's fallback): the model
+gives it from the coordinates every position already has.
+
+**Consequence.** A geomagnetic model (the World Magnetic Model; WMM2025 is valid to 2030, then its
+coefficients are replaced) ships in the app — not ballistics, so not the library's. Which package
+or code is the design of the step that brings the compass.
+
+### D-027 · The shot's inputs: basic and advanced
+*2026-12-27*
+
+**Context.** D-012 split the shot's inputs into basic — enough for a simple shot set up quickly —
+and advanced, leaving which is which to the user.
+
+**Decision.** The user (2026-12-27), on Claude's proposal:
+- **Basic**: the ammunition and the reticle (from Data's lists; the reticle optional — without it,
+  only the table and the chart); the sight height; the zero distance; the maximum distance and the
+  table's step; the shot angle; the azimuth (filled from the position, D-018); one wind — velocity
+  and direction, with Open-Meteo's hint beside it (D-019).
+- **Advanced**: the vertical and horizontal click; the rifling (step and direction, for spin
+  drift); the angle at zeroing; the impact offset at zero (vertical, horizontal); the clicks
+  already on the turrets (or the reticle's turret mark); the cant; wind zones (a wind from a
+  distance on).
+- **Advanced values that are not at their default are always shown in one line**, even with the
+  advanced part closed — a cant or a click left from last time silently moves the answer.
+- **The wind lives in the shot**, not in the weather.
+- **Choosing a reticle fills the fields it knows** — the sight height, the clicks, the zero
+  distance, the rifling — **overwriting** them, and tells the user which fields changed.
+- **The BDC marks are computed from a fine trajectory of their own** (as Ballistic Calculator 2:
+  2.5 m steps, out to at least 3000 m or the maximum distance), whatever the table's step — the
+  library itself asks for a step of 25 yd or less. Still the library's calculation, called twice.
+
+**Rejected.** Filling only the empty fields from the reticle: a field kept from another scope is a
+wrong number that looks right.
+
+**Consequence.** A zero in other conditions (another ammunition, atmosphere, wind at zero) is not
+among them and waits with the `.trajectory` import (D-022). The fields, units and defaults are
+`PRODUCT.md` §4.
+
+### D-028 · The sight picture shows the BDC marks only, for now
+*2026-12-27*
+
+**Decision.** The user (2026-12-27): the sight picture is the reticle with the **BDC marks**; the
+**target is not drawn** for now. Narrows D-004 and D-008 (the target). **Only the far BDC**, labelled
+**from 100 yd on (100 m in the metric system — the default system of Settings, D-021), whatever
+the zero distance** — 100 yd or 100 m is usually a range's first line. How the library is
+asked for it is the step's design: its `BdcOverlay.zero` is documented as the sight's zero
+distance, so passing 100 yd there must first be checked to start the labels there and change
+nothing else.
+
+**Consequence.** The shot has no target inputs (distance, size, offset); when the target comes
+back, they are added then.
